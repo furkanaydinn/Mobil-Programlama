@@ -1,0 +1,285 @@
+MOBİL PROGRAMLAMA - HAFTALIK KOD ÖRNEKLERİ
+
+Bu klasörde derste işlenen React Native örnekleri hafta hafta yer alır.
+Örnekler bare React Native projesinde yazılmıştır. Fazla yer kaplamaması
+için repoya projenin tamamı değil, yalnızca kod dosyaları eklenmiştir.
+Çalıştırmak için dosyaları kendi boş projenize kopyalamanız gerekir.
+
+Kodları yalnızca okumayın: bilgisayarınızda çalıştırıp test edin, bazı
+yerlerini değiştirip sonucu gözlemleyin. Her haftanın altında bunun için
+küçük denemeler vardır.
+
+
+----------------------------------------------------------------------
+HAFTALAR
+----------------------------------------------------------------------
+Hafta 4  : Temel Bileşenler
+Hafta 5  : Layout ve Stil
+Hafta 6  : State ve Etkileşim
+Hafta 7  : Navigasyon                      (ek paket ve ayar gerekir)
+Hafta 9  : Formlar ve Doğrulama
+Hafta 10 : Asenkron ve Veri Alışverişi     (internet gerekir)
+Hafta 11 : Listeler ve Dinamik Veri
+Hafta 12 : Bulut Arka Uç ve Firebase       (ek paket ve ayar gerekir)
+Hafta 13 : Kamera ve İzin Yönetimi         (ek paket ve ayar gerekir)
+
+
+----------------------------------------------------------------------
+GENEL KURULUM (BÜTÜN HAFTALAR İÇİN)
+----------------------------------------------------------------------
+Bilgisayarınızda Node.js, JDK 17 ve Android Studio kurulu olmalıdır.
+Kurulum için repodaki React_Native_Kurulum_Rehberi.zip dosyasına bakın.
+
+1. Boş bir bare React Native projesi oluşturun:
+   npx @react-native-community/cli@latest init DersProjesi
+   cd DersProjesi
+
+2. İlgili haftanın dosyalarını indirip projenin ana klasörüne kopyalayın.
+   Projedeki mevcut App.tsx dosyasının üzerine yazın.
+
+3. Haftanın altında "Paketler" veya "Ayarlar" yazıyorsa onları uygulayın.
+
+4. Emülatörü açın veya telefonunuzu bağlayın, sonra projeyi çalıştırın:
+   npx react-native run-android
+
+Her hafta için yeni proje açmanız gerekmez. Aynı projede App.tsx
+dosyasını değiştirerek ilerleyebilirsiniz.
+
+Yalnızca .tsx/.ts dosyası değiştiyse kaydetmeniz yeterlidir, ekran
+kendini yeniler. Paket yüklediyseniz veya android klasöründe bir dosyayı
+değiştirdiyseniz 4. adımdaki komutu yeniden çalıştırın.
+
+
+----------------------------------------------------------------------
+HAFTA 4 - TEMEL BİLEŞENLER
+----------------------------------------------------------------------
+Konu     : View, Text, Image, Pressable, ScrollView ve props kullanımı
+Dosyalar : App.tsx
+Örnek    : Profil kartları listesi
+
+Deneyin:
+- Kendi adınızla yeni bir ProfileCard ekleyin.
+- avatarUrl için örnek bir adres yazılmıştır, resim görünmez. Yerine
+  gerçek bir resim adresi yazın.
+- "Takip Et" düğmesine basın, console.log çıktısını bulun.
+
+
+----------------------------------------------------------------------
+HAFTA 5 - LAYOUT VE STİL
+----------------------------------------------------------------------
+Konu     : Flexbox, StyleSheet, Platform.select, güvenli alan
+Dosyalar : App.tsx
+Paketler : react-native-safe-area-context (yeni projelerde hazır gelir;
+           yoksa: npm install react-native-safe-area-context)
+Örnek    : Çevrimiçi/meşgul rozeti olan profil kartları
+
+Deneyin:
+- card stilinde flexDirection değerini 'column' yapın.
+- Rozeti (badge) sağ üst yerine sol alt köşeye taşıyın.
+
+
+----------------------------------------------------------------------
+HAFTA 6 - STATE VE ETKİLEŞİM
+----------------------------------------------------------------------
+Konu     : useState, dizi state'i güncelleme, üst bileşende state tutma
+Dosyalar : App.tsx
+Paketler : react-native-safe-area-context (Hafta 5 ile aynı)
+Örnek    : Takip et / takibi bırak düğmesi ve sayaç
+
+Deneyin:
+- "Hepsini takip et" düğmesi ekleyin.
+- Takip edilen kişi yoksa başlıkta farklı bir mesaj gösterin.
+
+
+----------------------------------------------------------------------
+HAFTA 7 - NAVİGASYON
+----------------------------------------------------------------------
+Konu     : Stack ve sekme (tab) navigasyonu, parametre gönderme, Context
+Dosyalar : App.tsx
+Örnek    : Ürün listesi, ürün detayı ve sepet
+
+Paketler (tek satırda yazın):
+npm install @react-navigation/native @react-navigation/native-stack @react-navigation/bottom-tabs react-native-screens react-native-safe-area-context
+
+Ayarlar:
+android/app/src/main/java/com/PROJE_ADINIZ/MainActivity.kt dosyasında,
+diğer import satırlarının yanına ekleyin:
+
+   import android.os.Bundle
+   import com.swmansion.rnscreens.fragment.restoration.RNScreensFragmentFactory
+
+MainActivity sınıfının içine ekleyin:
+
+   override fun onCreate(savedInstanceState: Bundle?) {
+     supportFragmentManager.fragmentFactory = RNScreensFragmentFactory()
+     super.onCreate(savedInstanceState)
+   }
+
+Deneyin:
+- PRODUCTS dizisine yeni bir ürün ekleyin.
+- Sepetten ürün silme özelliği ekleyin.
+- Profil sekmesine kendi bilgilerinizi yazın.
+
+
+----------------------------------------------------------------------
+HAFTA 9 - FORMLAR VE DOĞRULAMA
+----------------------------------------------------------------------
+Konu     : TextInput, tek nesnede form state'i, doğrulama, hata gösterimi
+Dosyalar : App.tsx
+Örnek    : Kayıt formu
+
+Deneyin:
+- Formu boş gönderin, sonra kısa ve kuralsız şifreler deneyin.
+- "Şifre tekrar" alanı ekleyip iki şifrenin aynı olduğunu kontrol edin.
+- Şifreye "en az 1 rakam" kuralı ekleyin.
+
+
+----------------------------------------------------------------------
+HAFTA 10 - ASENKRON VE VERİ ALIŞVERİŞİ
+----------------------------------------------------------------------
+Konu     : fetch, Promise, useEffect, yükleniyor ve hata durumları
+Dosyalar : App.tsx
+Örnek    : jsonplaceholder.typicode.com adresinden görev listesi çekme
+
+Deneyin:
+- Uygulamayı internet kapalıyken açın, hata mesajını görün. İnterneti
+  açıp "Tekrar dene" düğmesine basın.
+- _limit=5 değerini değiştirin.
+- Tamamlanan görevleri (completed) farklı renkte gösterin.
+
+
+----------------------------------------------------------------------
+HAFTA 11 - LİSTELER VE DİNAMİK VERİ
+----------------------------------------------------------------------
+Konu     : FlatList, SectionList, arama, aşağı çekerek yenileme
+Dosyalar : FlatListEkrani.tsx, SectionListEkrani.tsx
+Örnek    : Aranabilir ürün listesi (düz ve kategorili)
+
+Ayarlar:
+Bu haftada App.tsx yoktur. İki dosyayı ana klasöre kopyalayın, projedeki
+App.tsx dosyasının içeriğini silip yalnızca şu satırı yazın:
+
+   export { default } from './FlatListEkrani';
+
+Diğer ekranı görmek için './FlatListEkrani' yerine './SectionListEkrani'
+yazın.
+
+Deneyin:
+- Listede olmayan bir ürün arayın, boş liste mesajını görün.
+- Aramayı ürün adının yanında kategoriye göre de çalıştırın.
+- Yeni bir kategori ve o kategoriye ait ürünler ekleyin.
+
+
+----------------------------------------------------------------------
+HAFTA 12 - BULUT ARKA UÇ VE FIREBASE
+----------------------------------------------------------------------
+Konu     : Firebase Authentication ve Cloud Firestore
+Dosyalar : App.tsx ve src klasörü (src klasörünü olduğu gibi kopyalayın)
+Örnek    : E-posta/şifre ile giriş ve kullanıcıya özel sepet
+
+Paketler (tek satırda yazın):
+npm install @react-native-firebase/app @react-native-firebase/auth @react-native-firebase/firestore
+
+A) Firebase konsolu (https://console.firebase.google.com)
+
+1. Yeni bir proje oluşturun.
+
+2. Projeye bir Android uygulaması ekleyin. İstenen paket adı,
+   android/app/build.gradle dosyasındaki applicationId ile birebir aynı
+   olmalıdır (örnek: com.dersprojesi).
+
+3. google-services.json dosyasını indirip şu konuma koyun:
+   android/app/google-services.json
+
+4. Authentication bölümünde "E-posta/Şifre" ile girişi etkinleştirin.
+
+5. Firestore Database bölümünde veritabanı oluşturun. Kurallar (Rules)
+   sekmesine şunu yazıp yayınlayın. Böylece herkes yalnızca kendi
+   sepetine erişir:
+
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{database}/documents {
+       match /users/{userId}/cart/{itemId} {
+         allow read, write: if request.auth != null
+                            && request.auth.uid == userId;
+       }
+     }
+   }
+
+B) android/build.gradle
+
+buildscript içindeki dependencies bloğuna son satırı ekleyin, diğer
+satırlara dokunmayın:
+
+   buildscript {
+     dependencies {
+       // ... mevcut satırlar ...
+       classpath("com.google.gms:google-services:4.5.0")
+     }
+   }
+
+C) android/app/build.gradle
+
+Dosyanın başındaki "apply plugin" satırlarının altına ekleyin:
+
+   apply plugin: "com.google.gms.google-services"
+
+D) Projeyi yeniden derleyin
+
+   npx react-native run-android
+
+Sık karşılaşılan hatalar:
+- "File google-services.json is missing": Dosya android/app klasöründe
+  değildir veya adı farklıdır (örnek: google-services (1).json).
+- "No matching client found for package name": Konsoldaki paket adı ile
+  applicationId aynı değildir.
+- "E-posta/Şifre girişi Firebase konsolunda etkin değil": A bölümündeki
+  4. adımı yapın.
+- "Sepet okunamadı": A bölümündeki 5. adımı kontrol edin.
+
+Herkes kendi Firebase projesini kullanmalıdır. Kendi
+google-services.json dosyanızı herkese açık bir repoya yüklemeyin.
+
+Deneyin:
+- Kayıt olun, sepete ürün ekleyin ve verinin Firebase konsolunda
+  oluştuğunu görün.
+- Konsoldan bir ürünü silin, uygulamadaki sepetin değiştiğini izleyin.
+- Sepetten ürün silme özelliği ekleyin (deleteDoc).
+
+
+----------------------------------------------------------------------
+HAFTA 13 - KAMERA VE İZİN YÖNETİMİ
+----------------------------------------------------------------------
+Konu     : Kamera ve galeri kullanımı, çalışma anında izin isteme
+Dosyalar : App.tsx, izinler.ts
+Paketler : npm install react-native-image-picker
+Örnek    : Kameradan çekerek veya galeriden seçerek profil resmi yükleme
+
+Ayarlar:
+android/app/src/main/AndroidManifest.xml dosyasında <manifest>
+etiketinin içine, <application> etiketinden önce ekleyin:
+
+   <uses-permission android:name="android.permission.CAMERA" />
+
+Deneyin:
+- Kamera iznini reddedin, hangi mesajın çıktığını görün. Tekrar reddedip
+  ayarlara yönlendiren uyarıyı inceleyin.
+- quality değerini değiştirin.
+- Fotoğrafı kaldıran bir düğme ekleyin.
+
+
+----------------------------------------------------------------------
+SORUN YAŞARSANIZ
+----------------------------------------------------------------------
+- Paket yükledikten sonra hata alıyorsanız uygulamayı yeniden derleyin:
+  npx react-native run-android
+- Eski kod görünüyorsa Metro'yu önbelleği temizleyerek başlatın:
+  npx react-native start --reset-cache
+- Hata mesajını sonuna kadar okuyun. Eksik paket veya dosyanın adı
+  çoğunlukla mesajın içinde yazar.
+
+Not: Ayarlar Android içindir. iOS'ta paket yükledikten sonra ios
+klasöründe "pod install" çalıştırılır. Hafta 12 ve 13 iOS'ta ek ayar
+ister (Firebase için GoogleService-Info.plist ve AppDelegate, kamera
+için Info.plist içinde NSCameraUsageDescription).
